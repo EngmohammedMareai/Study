@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا - StudyFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<base target="_blank">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-top">
+            <a href="index.html" class="logo">Study<span>Flow</span></a>
+            <nav class="site-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                    <li><a href="tasks.html"><i class="fas fa-tasks"></i> المهام</a></li>
+                    <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> الجدول</a></li>
+                    <li><a href="statistics.html"><i class="fas fa-chart-bar"></i> الإحصائيات</a></li>
+                    <li><a href="contact.html" class="active"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <!-- Contact Info -->
+            <div style="flex: 1; min-width: 300px;">
+                <div class="card">
+                    <h2><i class="fas fa-address-card"></i> معلومات التواصل</h2>
+
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="font-size: 16px; color: #2c5282; margin-bottom: 8px;"><i class="fas fa-envelope"></i> البريد الإلكتروني</h3>
+                        <p><a href="mailto:hello@studyflow.app" style="color: #3182ce;">support@studyflow.com</a></p>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="font-size: 16px; color: #2c5282; margin-bottom: 8px;"><i class="fas fa-phone"></i> الهاتف</h3>
+                        <p><a href="tel:+966501234567" style="color: #3182ce;">+966 50 000 0000</a></p>
+                        <p style="font-size: 13px; color: #a0aec0;">الأحد - الخميس، 9ص - 5م</p>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="font-size: 16px; color: #2c5282; margin-bottom: 8px;"><i class="fas fa-map-marker-alt"></i> العنوان</h3>
+                        <p style="color: #4a5568;"> المملكة العربية السعودية</p>
+                    </div>
+
+                    <div>
+                        <h3 style="font-size: 16px; color: #2c5282; margin-bottom: 8px;"><i class="fas fa-share-alt"></i> وسائل التواصل</h3>
+                        <p>
+                            <a href="https://instagram.com" target="_blank" style="color: #3182ce; margin-left: 10px;"><i class="fab fa-instagram"></i> Instagram</a>
+                            <a href="https://linkedin.com" target="_blank" style="color: #3182ce; margin-left: 10px;"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                            <a href="https://twitter.com" target="_blank" style="color: #3182ce; margin-left: 10px;"><i class="fab fa-twitter"></i> Twitter</a>
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="flex: 1; min-width: 300px;">
+                <div class="card">
+                    <h2><i class="fas fa-paper-plane"></i> أرسل رسالتك</h2>
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-name"><i class="fas fa-user"></i> الاسم</label>
+                                <input type="text" id="contact-name" class="form-input" placeholder="أحمد محمد" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                                <input type="email" id="contact-email" class="form-input" placeholder="ahmed@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-subject"><i class="fas fa-tag"></i> الموضوع</label>
+                            <input type="text" id="contact-subject" class="form-input" placeholder="اقتراح ميزة جديدة" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-message"><i class="fas fa-comment"></i> الرسالة</label>
+                            <textarea id="contact-message" class="form-textarea" placeholder="اكتب رسالتك هنا..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-paper-plane"></i> إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+            <h2><i class="fas fa-question-circle"></i> الأسئلة الشائعة</h2>
+
+            <div class="faq-item">
+                <h4><i class="fas fa-question"></i> هل StudyFlow مجاني؟</h4>
+                <p>نعم! الموقع مجاني بالكامل للجميع.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4><i class="fas fa-question"></i> هل بياناتي آمنة؟</h4>
+                <p>نعم، جميع بياناتك تُحفظ في متصفحك فقط ولا تُرسل لأي خادم.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4><i class="fas fa-question"></i> هل يعمل على الجوال؟</h4>
+                <p>نعم، الموقع متجاوب ويعمل على جميع الأجهزة.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4><i class="fas fa-question"></i> كيف يعمل بومودورو؟</h4>
+                <p>درس 25 دقيقة ثم استرح 5 دقائق. كرر 4 مرات ثم خذ استراحة 15 دقيقة.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4><i class="fas fa-question"></i> ماذا يحدث إذا مسحت بيانات المتصفح؟</h4>
+                <p>ستفقد بياناتك. نعمل على إضافة خاصية التصدير قريباً.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4><i class="fas fa-question"></i> هل يمكنني اقتراح ميزة؟</h4>
+                <p>بالطبع! استخدم نموذج التواصل أعلاه لإرسال اقتراحاتك.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Study<span>Flow</span></h3>
+                <p>منصة ذكية لتنظيم الدراسة والمهام الأكاديمية.</p>
+            </div>
+            <div class="footer-links">
+                <h4>روابط</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="tasks.html"><i class="fas fa-tasks"></i> المهام</a></li>
+                    <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> الجدول</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>المصادر</h4>
+                <ul>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="contact.html"><i class="fas fa-question-circle"></i> المساعدة</a></li>
+                    <li><a href="contact.html"><i class="fas fa-file-alt"></i> الأسئلة الشائعة</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>StudyFlow | 2026</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

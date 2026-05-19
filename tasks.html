@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المهام - StudyFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<base target="_blank">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-top">
+            <a href="index.html" class="logo">Study<span>Flow</span></a>
+            <nav class="site-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                    <li><a href="tasks.html" class="active"><i class="fas fa-tasks"></i> المهام</a></li>
+                    <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> الجدول</a></li>
+                    <li><a href="statistics.html"><i class="fas fa-chart-bar"></i> الإحصائيات</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <!-- Task Form -->
+            <div style="flex: 1; min-width: 320px;">
+                <div class="card">
+                    <h2><i class="fas fa-plus-circle"></i> إضافة مهمة جديدة</h2>
+                    <form id="task-form">
+                        <div class="form-group">
+                            <label for="task-title">عنوان المهمة</label>
+                            <input type="text" id="task-title" class="form-input" placeholder="مثال: مراجعة الرياضيات" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-desc">وصف المهمة (اختياري)</label>
+                            <textarea id="task-desc" class="form-textarea" placeholder="اكتب وصفاً للمهمة..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>أولوية المهمة</label>
+                            <div class="priority-options">
+                                <div class="priority-option">
+                                    <input type="radio" name="priority" value="high" id="priority-high">
+                                    <label for="priority-high" class="priority-high">عالية</label>
+                                </div>
+                                <div class="priority-option">
+                                    <input type="radio" name="priority" value="medium" id="priority-medium" checked>
+                                    <label for="priority-medium" class="priority-medium">متوسطة</label>
+                                </div>
+                                <div class="priority-option">
+                                    <input type="radio" name="priority" value="low" id="priority-low">
+                                    <label for="priority-low" class="priority-low">منخفضة</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="task-date">التاريخ</label>
+                                <input type="date" id="task-date" class="form-input" required onfocus="this.showPicker()">
+                            </div>
+                            <div class="form-group">
+                                <label for="task-time">الوقت</label>
+                                <input type="time" id="task-time" class="form-input" required onfocus="this.showPicker()">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-plus"></i> إضافة المهمة</button>
+                    </form>
+                </div>
+
+                <!-- Pomodoro Timer -->
+                <div class="card" style="margin-top: 20px;">
+                    <h2><i class="fas fa-clock"></i> مؤقت بومودورو</h2>
+                    <div class="timer-card">
+                        <div class="timer-label" id="timer-label">وقت العمل</div>
+                        <div class="timer-display" id="timer-display">25:00</div>
+                        <div>
+                            <button id="btn-start" class="btn btn-success" onclick="startTimer()"><i class="fas fa-play"></i> بدء</button>
+                            <button id="btn-pause" class="btn btn-primary" onclick="pauseTimer()" style="display: none;"><i class="fas fa-pause"></i> إيقاف</button>
+                            <button class="btn btn-danger" onclick="resetTimer()"><i class="fas fa-redo"></i> إعادة</button>
+                        </div>
+                        <div class="timer-modes">
+                            <button id="mode-work" class="timer-mode-btn active" onclick="setTimerMode('work')">عمل (25د)</button>
+                            <button id="mode-short" class="timer-mode-btn" onclick="setTimerMode('short')">استراحة قصيرة (5د)</button>
+                            <button id="mode-long" class="timer-mode-btn" onclick="setTimerMode('long')">استراحة طويلة (15د)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <div style="flex: 1; min-width: 320px;">
+                <div class="card">
+                    <h2><i class="fas fa-list"></i> قائمة المهام</h2>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 14px; font-weight: 600; color: #4a5568;"><i class="fas fa-filter"></i> تصفية:</label>
+                        <select id="task-filter" class="form-select" style="width: auto; display: inline-block; margin-right: 10px;">
+                            <option value="all">جميع المهام</option>
+                            <option value="pending">قيد الانتظار</option>
+                            <option value="completed">منجزة</option>
+                            <option value="high">أولوية عالية</option>
+                        </select>
+                    </div>
+
+                    <div id="task-list">
+                        <p style="text-align: center; color: #a0aec0; padding: 30px;">لا توجد مهام. أضف مهمة جديدة!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Study<span>Flow</span></h3>
+                <p>منصة ذكية لتنظيم الدراسة والمهام الأكاديمية.</p>
+            </div>
+            <div class="footer-links">
+                <h4>روابط</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="tasks.html"><i class="fas fa-tasks"></i> المهام</a></li>
+                    <li><a href="schedule.html"><i class="fas fa-calendar-alt"></i> الجدول</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>المصادر</h4>
+                <ul>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="contact.html"><i class="fas fa-question-circle"></i> المساعدة</a></li>
+                    <li><a href="contact.html"><i class="fas fa-file-alt"></i> الأسئلة الشائعة</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>StudyFlow | 2026</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
